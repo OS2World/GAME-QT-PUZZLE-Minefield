@@ -14,7 +14,7 @@ int random(int min, int max)
 {
     int ergebnis = 0;
     unsigned int differenz = 0;
-    unsigned int zufall = qrand();
+    unsigned int zufall = rand();
 
     // min muss kleiner als max sein
     if (min < max)
@@ -40,7 +40,7 @@ int random(int min, int max)
             int schleifen = UINT_MAX / RAND_MAX;
 
             // so oft, wie RAND_MAX in UINT_MAX passt die schleife durchlaufen lassen. dabei beruecksichtigen, das eine abfrage bereits erledigt ist
-            for (register int idx = 1; idx < schleifen; idx++) zufall += qrand();
+            for (register int idx = 1; idx < schleifen; idx++) zufall += rand();
         }
 
         // zufall in den bereich der differenz bringen
@@ -71,6 +71,6 @@ int random(int min, int max)
 void initialisiere()
 {
     // den zufallssimulator initialisieren
-    qsrand(QDateTime::currentDateTime().toTime_t() + QTime::currentTime().msec());
+    srand(QDateTime::currentDateTime().toSecsSinceEpoch() + QTime::currentTime().msec());
 }
 }

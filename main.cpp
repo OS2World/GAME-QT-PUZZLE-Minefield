@@ -15,6 +15,7 @@
  
  */
 
+#include "os2keys.h"
 #include <QApplication>
 #include <QTranslator>
 #include <QLibraryInfo>
@@ -26,6 +27,7 @@ using namespace std;
 int main(int argc, char *argv[])
 {
     QApplication anwendung(argc, argv);
+    new Os2Keys(&anwendung);
 
     // die anwendung uebersetzen
     QTranslator uebersetzer, uebersetzer2;
@@ -33,7 +35,7 @@ int main(int argc, char *argv[])
     QString dateiname_eigene_uebersetzung;
     dateiname_eigene_uebersetzung = QString(":/translations/Uebersetzung_%1").arg(QLocale::system().name());
 
-    uebersetzer.load("qt_" + QLocale::system().name(), QLibraryInfo::location(QLibraryInfo::TranslationsPath));
+    uebersetzer.load("qt_" + QLocale::system().name(), QLibraryInfo::path(QLibraryInfo::TranslationsPath));
     uebersetzer2.load(dateiname_eigene_uebersetzung);
 
     // dafuer sorgen, das alle standartwidgets auf deutsch uebersetzt wird

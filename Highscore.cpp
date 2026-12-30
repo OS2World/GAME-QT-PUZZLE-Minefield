@@ -60,7 +60,7 @@ bool Highscore::neues_ergebnis(int breite, int hoehe, int mienen, int stunden, i
         int element_ergebnis = 0;
         int element_sekundenverbrauch = 0;
 
-        QStringList tmp_zeit(tabelle->item(idx, ZEIT_POSITION)->text().split(SPLITTER, QString::SkipEmptyParts));
+        QStringList tmp_zeit(tabelle->item(idx, ZEIT_POSITION)->text().split(SPLITTER, Qt::SkipEmptyParts));
 
         // wenn das element an idx leer ist ist es auf jeden fall unterlegen
         if (tabelle->item(idx, BREITE_POSITION)->text() == LEER || tabelle->item(idx, HOEHE_POSITION)->text() == LEER || tabelle->item(idx, MIENEN_POSITION)->text() == LEER || tabelle->item(idx, ZEIT_POSITION)->text() == LEER)

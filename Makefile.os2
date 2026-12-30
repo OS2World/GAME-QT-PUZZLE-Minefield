@@ -1,0 +1,81 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = $(EXTRAINC) -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtWidgets -I$(QT)/include/QtGui -I$(QT)/include/QtCore \
+           
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = $(EXTRALIB) -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+OBJS = Benutzerlevel.obj Highscore.obj main.obj MainWindow.obj Mienenzaehler.obj Minenfeld.obj Random.obj Scene.obj Viewer.obj moc_Benutzerlevel.obj moc_Highscore.obj moc_MainWindow.obj moc_Mienenzaehler.obj moc_Minenfeld.obj moc_Scene.obj moc_Viewer.obj qrc_resourcen.obj
+
+minefield.exe: $(OBJS)
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.PHONY: qm
+qm:
+	$(QT)/bin/lrelease.exe -silent Uebersetzung_de.ts -qm Uebersetzung_de.qm
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+Benutzerlevel.obj: Benutzerlevel.cpp ui_Benutzerlevel.h ui_Highscore.h ui_MainWindow.h
+	g++ $(CXXFLAGS) -c -o $@ Benutzerlevel.cpp
+
+Highscore.obj: Highscore.cpp ui_Benutzerlevel.h ui_Highscore.h ui_MainWindow.h
+	g++ $(CXXFLAGS) -c -o $@ Highscore.cpp
+
+main.obj: main.cpp ui_Benutzerlevel.h ui_Highscore.h ui_MainWindow.h
+	g++ $(CXXFLAGS) -c -o $@ main.cpp
+
+MainWindow.obj: MainWindow.cpp ui_Benutzerlevel.h ui_Highscore.h ui_MainWindow.h
+	g++ $(CXXFLAGS) -c -o $@ MainWindow.cpp
+
+Mienenzaehler.obj: Mienenzaehler.cpp ui_Benutzerlevel.h ui_Highscore.h ui_MainWindow.h
+	g++ $(CXXFLAGS) -c -o $@ Mienenzaehler.cpp
+
+Minenfeld.obj: Minenfeld.cpp ui_Benutzerlevel.h ui_Highscore.h ui_MainWindow.h
+	g++ $(CXXFLAGS) -c -o $@ Minenfeld.cpp
+
+Random.obj: Random.cpp ui_Benutzerlevel.h ui_Highscore.h ui_MainWindow.h
+	g++ $(CXXFLAGS) -c -o $@ Random.cpp
+
+Scene.obj: Scene.cpp ui_Benutzerlevel.h ui_Highscore.h ui_MainWindow.h
+	g++ $(CXXFLAGS) -c -o $@ Scene.cpp
+
+Viewer.obj: Viewer.cpp ui_Benutzerlevel.h ui_Highscore.h ui_MainWindow.h
+	g++ $(CXXFLAGS) -c -o $@ Viewer.cpp
+
+moc_Benutzerlevel.cpp: Benutzerlevel.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_Highscore.cpp: Highscore.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_MainWindow.cpp: MainWindow.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_Mienenzaehler.cpp: Mienenzaehler.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_Minenfeld.cpp: Minenfeld.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_Scene.cpp: Scene.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+moc_Viewer.cpp: Viewer.h
+	$(QT)/bin/moc.exe -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets $< -o $@
+
+ui_Benutzerlevel.h: Benutzerlevel.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_Highscore.h: Highscore.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+ui_MainWindow.h: MainWindow.ui
+	$(QT)/bin/uic.exe $< -o $@
+
+qrc_resourcen.cpp: resourcen.qrc qm
+	$(QT)/bin/rcc.exe -name resourcen resourcen.qrc -o $@
